@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, sites]   # own runner on the sites server (52.74.39.174)
     steps:
       - uses: actions/checkout@v5
 

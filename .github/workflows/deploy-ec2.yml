@@ -1,6 +1,6 @@
 name: Deploy to EC2
 
-# Every push to master goes live on web-shared-1 as web@insurance (port 3002, behind Caddy).
+# Every push to master goes live on the sites server 52.74.39.174 as web@insurance (port 3102, behind nginx).
 # Runtime env lives on the server in /srv/insurance/.env; this job ships code only.
 # DEPLOY_TOKEN can only run /usr/local/bin/deploy-node for this site (HTTPS deploy endpoint; port 22 is closed),
 # which restarts the app, checks it answers, and rolls back if it does not.
@@ -35,8 +35,8 @@ jobs:
           if [ -d public ]; then cp -r public .next/standalone/public; fi
           tar -czf release.tgz --exclude='./.env*' -C .next/standalone .
 
-      - name: Ship to web-shared-1
+      - name: Ship to the sites server 52.74.39.174
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
-          curl -sS --fail-with-body -H "Authorization: Bearer $DEPLOY_TOKEN" -H "X-Release-Id: $GITHUB_SHA" --data-binary @release.tgz https://deploy.leadmailer.ai/insurance
+          curl -sS --fail-with-body -H "Authorization: Bearer $DEPLOY_TOKEN" -H "X-Release-Id: $GITHUB_SHA" --data-binary @release.tgz https://deploy.instar.io/insurance
